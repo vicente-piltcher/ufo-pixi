@@ -10,7 +10,12 @@
 import { ref, provide, onMounted, onBeforeUnmount, type Ref } from "vue";
 import { Application } from "pixi.js";
 import { createStarfieldSprites } from "../Objects/Constellation.ts";
-import Title from "../components/Title.vue"
+
+/* 
+TODO:
+  - Asteroides (com colisão com o UFO)
+
+*/
 
 let starTick: ((t: any) => void) | null = null;
 let starField: ReturnType<typeof createStarfieldSprites> | null = null;
@@ -29,7 +34,6 @@ let appRef: Ref<Application | null> = ref(null);
 provide(props.appKey, appRef);
 
 onMounted(async () => {
-  debugger;
   if (!canvasRef.value) return;
   const app = new Application();
   await app.init({
@@ -43,7 +47,7 @@ onMounted(async () => {
   appRef.value.ticker.add(() => {});
 
   starField = createStarfieldSprites(app, {
-    starCount: 2000,
+    starCount: 5000,
     useParticleContainer: true,
     twinkle: true,
     debug: false,
